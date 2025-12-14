@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: circle-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: circle-app
+  template:
+    metadata:
+      labels:
+        app: circle-app
+    spec:
+      containers:
+      - name: circle-app
+        image: circle-app:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000
+        env:
+        # GANTI VALUE DI BAWAH INI DENGAN PUNYA ANDA
+        - name: PROJECT_ID
+          value: "pro-9668072272028262526" 
+        - name: API_SECRET
+          value: "corbado1_59Le5Tya4ZiMr6XhkMhuYs7yxkjfTX"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: circle-service
+spec:
+  selector:
+    app: circle-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
+  type: ClusterIP
